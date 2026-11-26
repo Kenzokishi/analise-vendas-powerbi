@@ -1,5 +1,10 @@
 # Análise de vendas: distribuidora de materiais de construção em Rondônia
 
+[![Validar dados](https://github.com/Kenzokishi/analise-vendas-powerbi/actions/workflows/ci.yml/badge.svg)](https://github.com/Kenzokishi/analise-vendas-powerbi/actions/workflows/ci.yml)
+![Power BI](https://img.shields.io/badge/Power_BI-PBIP-F2C811?logo=powerbi&logoColor=black)
+![SQL](https://img.shields.io/badge/SQL-window_functions-336791)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+
 Projeto de análise de dados de ponta a ponta: base gerada em Python, modelo em estrela, consultas SQL e relatório no Power BI com medidas DAX. O caso é uma distribuidora fictícia, a **Madeira-Mamoré**, com 6 lojas em Rondônia e dois anos de vendas (2024 e 2025).
 
 > Os dados são fictícios. Eles foram gerados pelo script [`scripts/gerar_dados.py`](scripts/gerar_dados.py) com padrões realistas do setor: obra que para na chuva, construtoras comprando em volume, reajuste de tabela e desconto agressivo no aço. Rodar o script de novo gera exatamente a mesma base.
@@ -61,12 +66,17 @@ Classe ABC =
 
 Em [`sql/`](sql/) estão a criação das tabelas e seis consultas que respondem às perguntas acima, com `JOIN`, `CASE`, CTE e funções de janela para a curva ABC e para a participação dos canais. Todas foram testadas no SQLite e batem com os números do relatório.
 
+## Testes
+
+A cada push, o GitHub Actions confere se o gerador recria exatamente os mesmos CSVs e roda [`tests/test_dados.py`](tests/test_dados.py). O teste valida as chaves estrangeiras, a consistência dos valores (bruto − desconto = líquido), o calendário sem buracos, as consultas SQL e os números citados neste README.
+
 ## Estrutura
 
 ```
 data/       CSVs do modelo em estrela
 scripts/    gerador da base (Python, sem dependências externas)
 sql/        modelo e consultas de análise
+tests/      testes de integridade e das consultas
 powerbi/    projeto PBIP, medidas DAX e tema
 docs/       imagens do README
 ```
