@@ -1,0 +1,256 @@
+table fVendas
+	lineageTag: 2923e653-2201-520e-ae43-0a838757f82b
+
+	/// Valor líquido vendido (após desconto).
+	measure 'Faturamento' = SUM ( fVendas[ValorLiquido] )
+		formatString: \R\$ #,0
+		displayFolder: Vendas
+		lineageTag: aa7a3bcc-deac-5012-8b2b-315e9fc9272d
+
+	/// Custo da mercadoria vendida.
+	measure 'Custo' = SUM ( fVendas[CustoTotal] )
+		formatString: \R\$ #,0
+		displayFolder: Margem
+		lineageTag: 306c4941-1593-5824-80ec-e01978e2152b
+
+	/// Faturamento menos custo.
+	measure 'Margem Bruta' = [Faturamento] - [Custo]
+		formatString: \R\$ #,0
+		displayFolder: Margem
+		lineageTag: 89178161-540d-575a-8776-003ea72e2de8
+
+	/// Margem bruta sobre o faturamento.
+	measure 'Margem %' = DIVIDE ( [Margem Bruta], [Faturamento] )
+		formatString: 0.0%
+		displayFolder: Margem
+		lineageTag: 3df4d230-0cc6-504a-8ed1-ea20604ab44c
+
+	/// Quantidade de pedidos.
+	measure 'Pedidos' = DISTINCTCOUNT ( fVendas[PedidoID] )
+		formatString: #,0
+		displayFolder: Vendas
+		lineageTag: 67648351-b8e7-5d2e-8dc8-a773f8492c8e
+
+	/// Faturamento por pedido.
+	measure 'Ticket Médio' = DIVIDE ( [Faturamento], [Pedidos] )
+		formatString: \R\$ #,0
+		displayFolder: Vendas
+		lineageTag: ef6b3aaf-f595-5dcd-9597-7468b01cf1f4
+
+	/// Clientes com pelo menos uma compra no período.
+	measure 'Clientes Ativos' = DISTINCTCOUNT ( fVendas[ClienteID] )
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: 65e07000-33bd-5509-bafe-9d812fc8a559
+
+	/// Valor total de desconto.
+	measure 'Desconto Concedido' = SUM ( fVendas[Desconto] )
+		formatString: \R\$ #,0
+		displayFolder: Margem
+		lineageTag: 2c4d651c-30eb-516d-872b-f061619cdb17
+
+	/// Desconto sobre o valor de tabela.
+	measure 'Desconto %' = DIVIDE ( [Desconto Concedido], SUM ( fVendas[ValorBruto] ) )
+		formatString: 0.0%
+		displayFolder: Margem
+		lineageTag: 3a0282aa-3f6a-5b5f-83df-443f3460e761
+
+	/// Faturamento no mesmo período do ano anterior.
+	measure 'Faturamento AA' = CALCULATE ( [Faturamento], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+		formatString: \R\$ #,0
+		displayFolder: Comparativos
+		lineageTag: e4747fa6-e050-59b9-b598-e5139486ad85
+
+	/// Crescimento sobre o ano anterior.
+	measure 'Var % AA' = DIVIDE ( [Faturamento] - [Faturamento AA], [Faturamento AA] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparativos
+		lineageTag: 46aff5a5-2a01-5985-9f42-219ae701ab0c
+
+	/// Margem no mesmo período do ano anterior.
+	measure 'Margem % AA' = CALCULATE ( [Margem %], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+		formatString: 0.0%
+		displayFolder: Comparativos
+		lineageTag: 6bc874f5-e935-5725-994d-480f05152c1c
+
+	/// Variação da margem em pontos percentuais.
+	measure 'Var Margem p.p.' = IF ( NOT ISBLANK ( [Margem % AA] ), ( [Margem %] - [Margem % AA] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Comparativos
+		lineageTag: 111526ba-45ab-5b50-8a0d-5bceb6a59cc1
+
+	/// Faturamento acumulado no ano.
+	measure 'Faturamento Acumulado' = TOTALYTD ( [Faturamento], dCalendario[Data] )
+		formatString: \R\$ #,0
+		displayFolder: Vendas
+		lineageTag: 70dca37e-2d2e-59e8-a85d-325ded6e9e69
+
+	/// Participação no total selecionado.
+	measure '% do Faturamento' = DIVIDE ( [Faturamento], CALCULATE ( [Faturamento], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: Vendas
+		lineageTag: c64df951-a52d-545e-9efc-606a599b908e
+
+	/// Faturamento de maio a outubro.
+	measure 'Faturamento Seca' = CALCULATE ( [Faturamento], dCalendario[Estacao] = "Seca" )
+		formatString: \R\$ #,0
+		displayFolder: Sazonalidade
+		lineageTag: db815cd3-f038-53de-9072-30a31df32c60
+
+	/// Faturamento de novembro a abril.
+	measure 'Faturamento Chuvosa' = CALCULATE ( [Faturamento], dCalendario[Estacao] = "Chuvosa" )
+		formatString: \R\$ #,0
+		displayFolder: Sazonalidade
+		lineageTag: 55c12221-b369-51c0-92c0-3e6447cc8d7d
+
+	/// Faturamento médio por mês.
+	measure 'Média Mensal' = AVERAGEX ( VALUES ( dCalendario[AnoMes] ), [Faturamento] )
+		formatString: \R\$ #,0
+		displayFolder: Sazonalidade
+		lineageTag: 8606af66-57ae-5b7b-8786-0f81d62f7cd3
+
+	/// Curva ABC: A = clientes que somam 80% do faturamento, B = os próximos 15%, C = o resto.
+	measure 'Classe ABC' =
+			VAR FatCliente = [Faturamento]
+			VAR Clientes =
+			    ADDCOLUMNS ( ALLSELECTED ( dCliente ), "@fat", [Faturamento] )
+			VAR Acumulado =
+			    SUMX ( FILTER ( Clientes, [@fat] >= FatCliente ), [@fat] )
+			VAR Pct = DIVIDE ( Acumulado, SUMX ( Clientes, [@fat] ) )
+			RETURN
+			    IF (
+			        ISBLANK ( FatCliente ),
+			        BLANK (),
+			        SWITCH ( TRUE (), Pct <= 0.8, "A", Pct <= 0.95, "B", "C" )
+			    )
+		displayFolder: Clientes
+		lineageTag: 2c383005-02fe-57ba-8e23-588cdf45be6c
+
+	column PedidoID
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		lineageTag: cd74f361-f006-5994-8bab-b3eee4c57d11
+		sourceColumn: PedidoID
+
+	column Item
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		lineageTag: 9b165856-6151-5cda-a8f1-9b53266ae0df
+		sourceColumn: Item
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		isHidden
+		summarizeBy: none
+		lineageTag: 8e5f5540-5826-5bd1-bff9-92e530d9b891
+		sourceColumn: Data
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ClienteID
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		lineageTag: 566890a7-787a-5968-ad2e-e109177fcfb6
+		sourceColumn: ClienteID
+
+	column ProdutoID
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		lineageTag: a44dbf71-54f8-52ed-81c1-2a699a1eff4a
+		sourceColumn: ProdutoID
+
+	column LojaID
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		lineageTag: 94aa3b64-a7df-5f4e-811e-7908efa8328b
+		sourceColumn: LojaID
+
+	column VendedorID
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		lineageTag: d8b486d0-c51d-5b05-a22d-c33fb6428fe0
+		sourceColumn: VendedorID
+
+	column Canal
+		dataType: string
+		summarizeBy: none
+		lineageTag: ea0c78db-d312-5c77-8ff2-30f3c6b9d043
+		sourceColumn: Canal
+
+	column Quantidade
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		lineageTag: b644d871-369e-508c-ae8a-775a8b7eb1b6
+		sourceColumn: Quantidade
+
+	column PrecoUnit
+		dataType: double
+		formatString: \R\$ #,0.00
+		summarizeBy: none
+		isHidden
+		lineageTag: d6572b02-4f26-5d15-be94-77dc73b3c969
+		sourceColumn: PrecoUnit
+
+	column DescontoPct
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		isHidden
+		lineageTag: d521de1b-1d7f-533d-b7f4-8dea64a20ac0
+		sourceColumn: DescontoPct
+
+	column ValorBruto
+		dataType: double
+		formatString: \R\$ #,0.00
+		isHidden
+		summarizeBy: sum
+		lineageTag: 7e655f05-3db0-50a0-840f-b7b36c98f58b
+		sourceColumn: ValorBruto
+
+	column Desconto
+		dataType: double
+		formatString: \R\$ #,0.00
+		isHidden
+		summarizeBy: sum
+		lineageTag: e093a839-9f36-5593-9076-0c33ce8c81de
+		sourceColumn: Desconto
+
+	column ValorLiquido
+		dataType: double
+		formatString: \R\$ #,0.00
+		isHidden
+		summarizeBy: sum
+		lineageTag: abcc3a2e-d1b1-5281-892f-c5c212501eeb
+		sourceColumn: ValorLiquido
+
+	column CustoTotal
+		dataType: double
+		formatString: \R\$ #,0.00
+		isHidden
+		summarizeBy: sum
+		lineageTag: c9f03a77-6c3e-58cd-b6b6-156827ae02d8
+		sourceColumn: CustoTotal
+
+	partition fVendas = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents(UrlDados & "fVendas.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"PedidoID", Int64.Type}, {"Item", Int64.Type}, {"Data", type date}, {"ClienteID", Int64.Type}, {"ProdutoID", Int64.Type}, {"LojaID", Int64.Type}, {"VendedorID", Int64.Type}, {"Canal", type text}, {"Quantidade", Int64.Type}, {"PrecoUnit", type number}, {"DescontoPct", type number}, {"ValorBruto", type number}, {"Desconto", type number}, {"ValorLiquido", type number}, {"CustoTotal", type number}}, "en-US")
+				in
+				    Tipos
+

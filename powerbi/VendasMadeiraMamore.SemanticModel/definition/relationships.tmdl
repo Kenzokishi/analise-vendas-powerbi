@@ -1,0 +1,19 @@
+relationship 83c2d17e-d7f0-59d0-98de-2128e8b05723
+	fromColumn: fVendas.Data
+	toColumn: dCalendario.Data
+
+relationship a2c408e3-9fd4-5295-bf3e-cc8deabcc968
+	fromColumn: fVendas.ProdutoID
+	toColumn: dProduto.ProdutoID
+
+relationship c962623c-2e32-5c62-9bf5-a4263e4c71c5
+	fromColumn: fVendas.ClienteID
+	toColumn: dCliente.ClienteID
+
+relationship 542db18b-2e5f-5ed3-bb5d-79fb12776a56
+	fromColumn: fVendas.LojaID
+	toColumn: dLoja.LojaID
+
+relationship 1ad8db4b-7d09-562d-a32f-cbf4193239f1
+	fromColumn: fVendas.VendedorID
+	toColumn: dVendedor.VendedorID

@@ -1,0 +1,56 @@
+table dCliente
+	lineageTag: 79bf4045-ed98-539d-beaa-833c3839b9a4
+
+	column ClienteID
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		lineageTag: aaab896f-066f-5385-95d7-b991d22165b2
+		sourceColumn: ClienteID
+
+	column Cliente
+		dataType: string
+		summarizeBy: none
+		lineageTag: 0474c277-fbd6-58ae-90fd-91a724bd8024
+		sourceColumn: Cliente
+
+	column Segmento
+		dataType: string
+		summarizeBy: none
+		lineageTag: cb118c33-1170-5204-8e52-36fbcb63d5c5
+		sourceColumn: Segmento
+
+	column Cidade
+		dataType: string
+		dataCategory: City
+		summarizeBy: none
+		lineageTag: 7947a31d-5f17-5209-89aa-3be8c57c923d
+		sourceColumn: Cidade
+
+	column LojaPrincipal
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		lineageTag: 92221ef7-d5d8-5861-bac1-f11cfbea2f9c
+		sourceColumn: LojaPrincipal
+
+	column DataCadastro
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		lineageTag: 294bc3ba-86c0-5a1b-bcdf-f9673d3ec79c
+		sourceColumn: DataCadastro
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dCliente = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents(UrlDados & "dCliente.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"ClienteID", Int64.Type}, {"Cliente", type text}, {"Segmento", type text}, {"Cidade", type text}, {"LojaPrincipal", Int64.Type}, {"DataCadastro", type date}}, "en-US")
+				in
+				    Tipos
+

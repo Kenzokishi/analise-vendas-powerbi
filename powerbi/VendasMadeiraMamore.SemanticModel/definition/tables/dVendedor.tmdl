@@ -1,0 +1,35 @@
+table dVendedor
+	lineageTag: be8c1d29-d316-58f3-9654-63d21357aa84
+
+	column VendedorID
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		lineageTag: 5c0245d1-5e10-5b3c-b484-fc2bbe87aeb6
+		sourceColumn: VendedorID
+
+	column Vendedor
+		dataType: string
+		summarizeBy: none
+		lineageTag: 370a701f-a139-5cc0-96a2-2350e8ea0e1f
+		sourceColumn: Vendedor
+
+	column LojaID
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		lineageTag: 9acddf8a-f41e-5d86-9362-f50ed1cc9a71
+		sourceColumn: LojaID
+
+	partition dVendedor = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents(UrlDados & "dVendedor.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"VendedorID", Int64.Type}, {"Vendedor", type text}, {"LojaID", Int64.Type}}, "en-US")
+				in
+				    Tipos
+

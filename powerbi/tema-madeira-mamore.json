@@ -1,0 +1,36 @@
+{
+  "name": "Madeira-Mamoré",
+  "dataColors": [
+    "#1F5C4A",
+    "#C2552D",
+    "#D9A441",
+    "#2F6E8E",
+    "#7A8B5A",
+    "#8C4A6B",
+    "#5B6770",
+    "#B9C7B0"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B1B1B",
+  "tableAccent": "#1F5C4A",
+  "good": "#1F5C4A",
+  "neutral": "#D9A441",
+  "bad": "#C2552D",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1B1B1B"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#1F5C4A"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#4A4A4A"
+    }
+  }
+}

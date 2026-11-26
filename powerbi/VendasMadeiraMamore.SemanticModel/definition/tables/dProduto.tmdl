@@ -1,0 +1,53 @@
+table dProduto
+	lineageTag: 448df908-f22d-5b37-8e0c-7dd5bad30767
+
+	column ProdutoID
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		lineageTag: 2ce494fc-cb53-5cdc-a2c7-e379e0055e63
+		sourceColumn: ProdutoID
+
+	column Produto
+		dataType: string
+		summarizeBy: none
+		lineageTag: e3751970-c0a4-5db4-94d3-2b69e7d8428c
+		sourceColumn: Produto
+
+	column Categoria
+		dataType: string
+		summarizeBy: none
+		lineageTag: 84c6a82d-b952-5d97-9aa4-01d517a62114
+		sourceColumn: Categoria
+
+	column Unidade
+		dataType: string
+		summarizeBy: none
+		lineageTag: 5c0798d4-ae4e-5332-acb1-ef33ea51897a
+		sourceColumn: Unidade
+
+	column CustoUnit
+		dataType: double
+		formatString: \R\$ #,0.00
+		summarizeBy: none
+		lineageTag: c4e26acc-4eb9-51f0-a65c-1a5b97d60fd5
+		sourceColumn: CustoUnit
+
+	column PrecoLista
+		dataType: double
+		formatString: \R\$ #,0.00
+		summarizeBy: none
+		lineageTag: 05bdacca-f735-5b02-9533-81269073c051
+		sourceColumn: PrecoLista
+
+	partition dProduto = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents(UrlDados & "dProduto.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"ProdutoID", Int64.Type}, {"Produto", type text}, {"Categoria", type text}, {"Unidade", type text}, {"CustoUnit", type number}, {"PrecoLista", type number}}, "en-US")
+				in
+				    Tipos
+

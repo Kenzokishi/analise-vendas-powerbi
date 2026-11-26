@@ -1,0 +1,4 @@
+expression UrlDados = "https://raw.githubusercontent.com/Kenzokishi/analise-vendas-powerbi/main/data/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 021c29fb-871a-5a4d-9fdd-9f45bb335f24
+
+	annotation PBI_ResultType = Text

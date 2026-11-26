@@ -1,0 +1,70 @@
+// Medidas do modelo (tabela fVendas). Mesmo conteúdo do TMDL, para copiar e colar se precisar.
+
+// Valor líquido vendido (após desconto).
+[Faturamento] = SUM ( fVendas[ValorLiquido] )
+
+// Custo da mercadoria vendida.
+[Custo] = SUM ( fVendas[CustoTotal] )
+
+// Faturamento menos custo.
+[Margem Bruta] = [Faturamento] - [Custo]
+
+// Margem bruta sobre o faturamento.
+[Margem %] = DIVIDE ( [Margem Bruta], [Faturamento] )
+
+// Quantidade de pedidos.
+[Pedidos] = DISTINCTCOUNT ( fVendas[PedidoID] )
+
+// Faturamento por pedido.
+[Ticket Médio] = DIVIDE ( [Faturamento], [Pedidos] )
+
+// Clientes com pelo menos uma compra no período.
+[Clientes Ativos] = DISTINCTCOUNT ( fVendas[ClienteID] )
+
+// Valor total de desconto.
+[Desconto Concedido] = SUM ( fVendas[Desconto] )
+
+// Desconto sobre o valor de tabela.
+[Desconto %] = DIVIDE ( [Desconto Concedido], SUM ( fVendas[ValorBruto] ) )
+
+// Faturamento no mesmo período do ano anterior.
+[Faturamento AA] = CALCULATE ( [Faturamento], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+
+// Crescimento sobre o ano anterior.
+[Var % AA] = DIVIDE ( [Faturamento] - [Faturamento AA], [Faturamento AA] )
+
+// Margem no mesmo período do ano anterior.
+[Margem % AA] = CALCULATE ( [Margem %], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+
+// Variação da margem em pontos percentuais.
+[Var Margem p.p.] = IF ( NOT ISBLANK ( [Margem % AA] ), ( [Margem %] - [Margem % AA] ) * 100 )
+
+// Faturamento acumulado no ano.
+[Faturamento Acumulado] = TOTALYTD ( [Faturamento], dCalendario[Data] )
+
+// Participação no total selecionado.
+[% do Faturamento] = DIVIDE ( [Faturamento], CALCULATE ( [Faturamento], ALLSELECTED () ) )
+
+// Faturamento de maio a outubro.
+[Faturamento Seca] = CALCULATE ( [Faturamento], dCalendario[Estacao] = "Seca" )
+
+// Faturamento de novembro a abril.
+[Faturamento Chuvosa] = CALCULATE ( [Faturamento], dCalendario[Estacao] = "Chuvosa" )
+
+// Faturamento médio por mês.
+[Média Mensal] = AVERAGEX ( VALUES ( dCalendario[AnoMes] ), [Faturamento] )
+
+// Curva ABC: A = clientes que somam 80% do faturamento, B = os próximos 15%, C = o resto.
+[Classe ABC] =
+    VAR FatCliente = [Faturamento]
+    VAR Clientes =
+        ADDCOLUMNS ( ALLSELECTED ( dCliente ), "@fat", [Faturamento] )
+    VAR Acumulado =
+        SUMX ( FILTER ( Clientes, [@fat] >= FatCliente ), [@fat] )
+    VAR Pct = DIVIDE ( Acumulado, SUMX ( Clientes, [@fat] ) )
+    RETURN
+        IF (
+            ISBLANK ( FatCliente ),
+            BLANK (),
+            SWITCH ( TRUE (), Pct <= 0.8, "A", Pct <= 0.95, "B", "C" )
+        )

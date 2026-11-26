@@ -1,0 +1,249 @@
+{
+  "config": "{\"version\": \"5.43\", \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"linguisticSchemaSyncVersion\": 0, \"settings\": {\"useStylableVisualContainerHeader\": true}}",
+  "layoutOptimization": 0,
+  "sections": [
+    {
+      "name": "Secao1",
+      "displayName": "Visão geral",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "filters": "[]",
+      "config": "{}",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 12,
+          "z": 0,
+          "width": 760,
+          "height": 48,
+          "config": "{\"name\": \"t1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 12, \"z\": 0, \"width\": 760, \"height\": 48}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Distribuidora Madeira-Mamoré: vendas 2024–2025\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 12,
+          "z": 0,
+          "width": 256,
+          "height": 56,
+          "config": "{\"name\": \"sAno\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 12, \"z\": 0, \"width\": 256, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dCalendario.Ano\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dCalendario\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Ano\"}, \"Name\": \"dCalendario.Ano\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 76,
+          "z": 0,
+          "width": 236,
+          "height": 104,
+          "config": "{\"name\": \"k0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 76, \"z\": 0, \"width\": 236, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fVendas.Faturamento\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Faturamento\"}, \"Name\": \"fVendas.Faturamento\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Faturamento'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 272,
+          "y": 76,
+          "z": 0,
+          "width": 236,
+          "height": 104,
+          "config": "{\"name\": \"k1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 272, \"y\": 76, \"z\": 0, \"width\": 236, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fVendas.Var % AA\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Var % AA\"}, \"Name\": \"fVendas.Var % AA\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Crescimento vs ano anterior'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 520,
+          "y": 76,
+          "z": 0,
+          "width": 236,
+          "height": 104,
+          "config": "{\"name\": \"k2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 76, \"z\": 0, \"width\": 236, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fVendas.Margem %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Margem %\"}, \"Name\": \"fVendas.Margem %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Margem bruta'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 768,
+          "y": 76,
+          "z": 0,
+          "width": 236,
+          "height": 104,
+          "config": "{\"name\": \"k3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 768, \"y\": 76, \"z\": 0, \"width\": 236, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fVendas.Pedidos\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Pedidos\"}, \"Name\": \"fVendas.Pedidos\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Pedidos'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1016,
+          "y": 76,
+          "z": 0,
+          "width": 236,
+          "height": 104,
+          "config": "{\"name\": \"k4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1016, \"y\": 76, \"z\": 0, \"width\": 236, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fVendas.Ticket Médio\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Ticket Médio\"}, \"Name\": \"fVendas.Ticket Médio\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ticket médio'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 196,
+          "z": 0,
+          "width": 760,
+          "height": 300,
+          "config": "{\"name\": \"lMes\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 196, \"z\": 0, \"width\": 760, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dCalendario.Mes\", \"active\": true}], \"Series\": [{\"queryRef\": \"dCalendario.Ano\"}], \"Y\": [{\"queryRef\": \"fVendas.Faturamento\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dCalendario\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Mes\"}, \"Name\": \"dCalendario.Mes\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Ano\"}, \"Name\": \"dCalendario.Ano\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Faturamento\"}, \"Name\": \"fVendas.Faturamento\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Faturamento por mês: a seca (mai–out) concentra as vendas'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 800,
+          "y": 196,
+          "z": 0,
+          "width": 456,
+          "height": 300,
+          "config": "{\"name\": \"bCat\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 196, \"z\": 0, \"width\": 456, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dProduto.Categoria\", \"active\": true}], \"Y\": [{\"queryRef\": \"fVendas.Faturamento\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"dProduto\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Categoria\"}, \"Name\": \"dProduto.Categoria\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Faturamento\"}, \"Name\": \"fVendas.Faturamento\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Faturamento\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Faturamento por categoria'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 512,
+          "z": 0,
+          "width": 616,
+          "height": 192,
+          "config": "{\"name\": \"bLoja\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 512, \"z\": 0, \"width\": 616, \"height\": 192}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dLoja.Loja\", \"active\": true}], \"Y\": [{\"queryRef\": \"fVendas.Var % AA\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"l\", \"Entity\": \"dLoja\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l\"}}, \"Property\": \"Loja\"}, \"Name\": \"dLoja.Loja\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Var % AA\"}, \"Name\": \"fVendas.Var % AA\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Var % AA\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Crescimento por loja vs ano anterior'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 656,
+          "y": 512,
+          "z": 0,
+          "width": 600,
+          "height": 192,
+          "config": "{\"name\": \"cCanal\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 656, \"y\": 512, \"z\": 0, \"width\": 600, \"height\": 192}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fVendas.Canal\", \"active\": true}], \"Y\": [{\"queryRef\": \"fVendas.Faturamento\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Canal\"}, \"Name\": \"fVendas.Canal\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Faturamento\"}, \"Name\": \"fVendas.Faturamento\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Faturamento por canal'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "Secao2",
+      "displayName": "Margem e descontos",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "filters": "[]",
+      "config": "{}",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 12,
+          "z": 0,
+          "width": 900,
+          "height": 48,
+          "config": "{\"name\": \"t2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 12, \"z\": 0, \"width\": 900, \"height\": 48}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Margem e descontos por categoria\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 12,
+          "z": 0,
+          "width": 256,
+          "height": 56,
+          "config": "{\"name\": \"sAno2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 12, \"z\": 0, \"width\": 256, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dCalendario.Ano\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dCalendario\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Ano\"}, \"Name\": \"dCalendario.Ano\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 76,
+          "z": 0,
+          "width": 560,
+          "height": 300,
+          "config": "{\"name\": \"bMarg\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 76, \"z\": 0, \"width\": 560, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dProduto.Categoria\", \"active\": true}], \"Y\": [{\"queryRef\": \"fVendas.Margem %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"dProduto\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Categoria\"}, \"Name\": \"dProduto.Categoria\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Margem %\"}, \"Name\": \"fVendas.Margem %\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Margem %\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Margem % por categoria'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 600,
+          "y": 76,
+          "z": 0,
+          "width": 656,
+          "height": 300,
+          "config": "{\"name\": \"lDesc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 600, \"y\": 76, \"z\": 0, \"width\": 656, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dCalendario.MesAno\", \"active\": true}], \"Y\": [{\"queryRef\": \"fVendas.Desconto %\"}, {\"queryRef\": \"fVendas.Margem %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dCalendario\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"MesAno\"}, \"Name\": \"dCalendario.MesAno\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Desconto %\"}, \"Name\": \"fVendas.Desconto %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Margem %\"}, \"Name\": \"fVendas.Margem %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Desconto % e margem % mês a mês'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 392,
+          "z": 0,
+          "width": 1232,
+          "height": 312,
+          "config": "{\"name\": \"tCat\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 392, \"z\": 0, \"width\": 1232, \"height\": 312}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dProduto.Categoria\"}, {\"queryRef\": \"fVendas.Faturamento\"}, {\"queryRef\": \"fVendas.Margem %\"}, {\"queryRef\": \"fVendas.Var Margem p.p.\"}, {\"queryRef\": \"fVendas.Desconto %\"}, {\"queryRef\": \"fVendas.Margem Bruta\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"dProduto\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"Categoria\"}, \"Name\": \"dProduto.Categoria\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Faturamento\"}, \"Name\": \"fVendas.Faturamento\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Margem %\"}, \"Name\": \"fVendas.Margem %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Var Margem p.p.\"}, \"Name\": \"fVendas.Var Margem p.p.\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Desconto %\"}, \"Name\": \"fVendas.Desconto %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Margem Bruta\"}, \"Name\": \"fVendas.Margem Bruta\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Faturamento\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Resumo por categoria'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "Secao3",
+      "displayName": "Clientes",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "filters": "[]",
+      "config": "{}",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 12,
+          "z": 0,
+          "width": 900,
+          "height": 48,
+          "config": "{\"name\": \"t3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 12, \"z\": 0, \"width\": 900, \"height\": 48}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Clientes: quem sustenta o faturamento\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 12,
+          "z": 0,
+          "width": 256,
+          "height": 56,
+          "config": "{\"name\": \"sAno3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 12, \"z\": 0, \"width\": 256, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dCalendario.Ano\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dCalendario\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Ano\"}, \"Name\": \"dCalendario.Ano\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 76,
+          "z": 0,
+          "width": 236,
+          "height": 104,
+          "config": "{\"name\": \"kCli\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 76, \"z\": 0, \"width\": 236, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fVendas.Clientes Ativos\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Clientes Ativos\"}, \"Name\": \"fVendas.Clientes Ativos\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Clientes ativos'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 196,
+          "z": 0,
+          "width": 236,
+          "height": 104,
+          "config": "{\"name\": \"kTk\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 196, \"z\": 0, \"width\": 236, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fVendas.Ticket Médio\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Ticket Médio\"}, \"Name\": \"fVendas.Ticket Médio\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ticket médio'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 276,
+          "y": 76,
+          "z": 0,
+          "width": 480,
+          "height": 224,
+          "config": "{\"name\": \"bSeg\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 276, \"y\": 76, \"z\": 0, \"width\": 480, \"height\": 224}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dCliente.Segmento\", \"active\": true}], \"Y\": [{\"queryRef\": \"fVendas.Faturamento\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"cl\", \"Entity\": \"dCliente\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"cl\"}}, \"Property\": \"Segmento\"}, \"Name\": \"dCliente.Segmento\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Faturamento\"}, \"Name\": \"fVendas.Faturamento\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Faturamento\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Faturamento por segmento'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 772,
+          "y": 76,
+          "z": 0,
+          "width": 484,
+          "height": 224,
+          "config": "{\"name\": \"bSegTk\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 772, \"y\": 76, \"z\": 0, \"width\": 484, \"height\": 224}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dCliente.Segmento\", \"active\": true}], \"Y\": [{\"queryRef\": \"fVendas.Ticket Médio\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"cl\", \"Entity\": \"dCliente\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"cl\"}}, \"Property\": \"Segmento\"}, \"Name\": \"dCliente.Segmento\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Ticket Médio\"}, \"Name\": \"fVendas.Ticket Médio\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Ticket Médio\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ticket médio por segmento'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 316,
+          "z": 0,
+          "width": 1232,
+          "height": 388,
+          "config": "{\"name\": \"tCli\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 316, \"z\": 0, \"width\": 1232, \"height\": 388}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dCliente.Cliente\"}, {\"queryRef\": \"dCliente.Segmento\"}, {\"queryRef\": \"dCliente.Cidade\"}, {\"queryRef\": \"fVendas.Faturamento\"}, {\"queryRef\": \"fVendas.% do Faturamento\"}, {\"queryRef\": \"fVendas.Pedidos\"}, {\"queryRef\": \"fVendas.Classe ABC\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"cl\", \"Entity\": \"dCliente\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fVendas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"cl\"}}, \"Property\": \"Cliente\"}, \"Name\": \"dCliente.Cliente\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"cl\"}}, \"Property\": \"Segmento\"}, \"Name\": \"dCliente.Segmento\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"cl\"}}, \"Property\": \"Cidade\"}, \"Name\": \"dCliente.Cidade\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Faturamento\"}, \"Name\": \"fVendas.Faturamento\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"% do Faturamento\"}, \"Name\": \"fVendas.% do Faturamento\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Pedidos\"}, \"Name\": \"fVendas.Pedidos\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Classe ABC\"}, \"Name\": \"fVendas.Classe ABC\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Faturamento\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Clientes por faturamento, com curva ABC'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+table dCalendario
+	lineageTag: 296a9c7e-8f1a-5785-a7cf-4fe25ccb69de
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		isKey
+		summarizeBy: none
+		lineageTag: 9b33a47a-910f-53c3-9eb0-e07f44eb2072
+		sourceColumn: Data
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		lineageTag: 4297111e-6cbd-5355-a290-9e37e528fd50
+		sourceColumn: Ano
+
+	column MesNum
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		lineageTag: 13e1d25b-5c7c-5628-812b-4d7c31fcbf4a
+		sourceColumn: MesNum
+
+	column Mes
+		dataType: string
+		sortByColumn: MesNum
+		summarizeBy: none
+		lineageTag: a18df885-4e8c-59a8-8baf-bf928e88fca5
+		sourceColumn: Mes
+
+	column AnoMes
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		lineageTag: a1b11f4c-7318-52ec-82ba-19fedddc5597
+		sourceColumn: AnoMes
+
+	column MesAno
+		dataType: string
+		sortByColumn: AnoMes
+		summarizeBy: none
+		lineageTag: 67f93d15-e2cb-5bd5-8ae4-8ba939862bf0
+		sourceColumn: MesAno
+
+	column Trimestre
+		dataType: string
+		summarizeBy: none
+		lineageTag: f6fb0619-3035-58c6-b8e7-39bd9089105b
+		sourceColumn: Trimestre
+
+	column DiaSemanaNum
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		lineageTag: 354b5267-f1f5-5bea-b73e-6415d2a9f025
+		sourceColumn: DiaSemanaNum
+
+	column DiaSemana
+		dataType: string
+		sortByColumn: DiaSemanaNum
+		summarizeBy: none
+		lineageTag: a7b8b254-6412-53eb-bc67-fe56612ff226
+		sourceColumn: DiaSemana
+
+	column Estacao
+		dataType: string
+		summarizeBy: none
+		lineageTag: afd5fd44-5c44-59d1-9d82-181006c661c4
+		sourceColumn: Estacao
+
+	partition dCalendario = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents(UrlDados & "dCalendario.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"Data", type date}, {"Ano", Int64.Type}, {"MesNum", Int64.Type}, {"Mes", type text}, {"AnoMes", Int64.Type}, {"MesAno", type text}, {"Trimestre", type text}, {"DiaSemanaNum", Int64.Type}, {"DiaSemana", type text}, {"Estacao", type text}}, "en-US")
+				in
+				    Tipos
+

@@ -1,0 +1,55 @@
+table dLoja
+	lineageTag: b555f6e1-8c3c-5236-95a7-733a0540d344
+
+	column LojaID
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		lineageTag: a393f8af-3bdb-5597-92b8-65ce3f1587f0
+		sourceColumn: LojaID
+
+	column Loja
+		dataType: string
+		summarizeBy: none
+		lineageTag: 72d34cc7-62ec-5187-a2da-d8123a10f406
+		sourceColumn: Loja
+
+	column Cidade
+		dataType: string
+		dataCategory: City
+		summarizeBy: none
+		lineageTag: bde06ba2-e477-517b-a5a3-7d7e6ede6a26
+		sourceColumn: Cidade
+
+	column UF
+		dataType: string
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		lineageTag: 3168bffc-e8b0-5abf-9120-782572fcc3f2
+		sourceColumn: UF
+
+	column Regiao
+		dataType: string
+		summarizeBy: none
+		lineageTag: ea6e1725-1f1b-55c3-829e-913428e08e0c
+		sourceColumn: Regiao
+
+	column Inauguracao
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		lineageTag: 12526308-114f-59fc-a038-84fd893cd745
+		sourceColumn: Inauguracao
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dLoja = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents(UrlDados & "dLoja.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"LojaID", Int64.Type}, {"Loja", type text}, {"Cidade", type text}, {"UF", type text}, {"Regiao", type text}, {"Inauguracao", type date}}, "en-US")
+				in
+				    Tipos
+

@@ -1,0 +1,97 @@
+ProdutoID,Produto,Categoria,Unidade,CustoUnit,PrecoLista
+1,Cimento CP II 50 kg,Cimento e argamassa,saco,31.5,36.12
+2,Cimento CP IV 50 kg,Cimento e argamassa,saco,30.8,36.62
+3,Argamassa AC-I 20 kg,Cimento e argamassa,saco,11.9,13.66
+4,Argamassa AC-III 20 kg,Cimento e argamassa,saco,27.4,31.99
+5,Cal hidratada 20 kg,Cimento e argamassa,saco,13.2,15.06
+6,Rejunte flexível 1 kg,Cimento e argamassa,un,7.8,9.22
+7,Concreto usinado fck 25,Cimento e argamassa,m³,410.0,475.58
+8,Areia média lavada,Cimento e argamassa,m³,95.0,108.56
+9,Brita 1,Cimento e argamassa,m³,118.0,143.34
+10,Bloco cerâmico 9x19x29,Cimento e argamassa,milheiro,690.0,794.51
+11,Bloco de concreto 14x19x39,Cimento e argamassa,un,3.1,3.63
+12,Impermeabilizante 18 L,Cimento e argamassa,balde,189.0,215.72
+13,Vergalhão CA-50 8 mm 12 m,Aço e ferragens,barra,38.5,45.16
+14,Vergalhão CA-50 10 mm 12 m,Aço e ferragens,barra,58.9,67.23
+15,"Vergalhão CA-50 12,5 mm 12 m",Aço e ferragens,barra,92.4,105.07
+16,Vergalhão CA-60 5 mm 12 m,Aço e ferragens,barra,15.6,17.71
+17,Tela soldada Q-92,Aço e ferragens,painel,148.0,171.02
+18,Arame recozido 18 1 kg,Aço e ferragens,kg,17.9,20.02
+19,Prego 17x21 1 kg,Aço e ferragens,kg,16.2,18.39
+20,Estribo pronto 7x17,Aço e ferragens,un,1.7,2.0
+21,Treliça H8 6 m,Aço e ferragens,barra,24.3,28.43
+22,Perfil U enrijecido 3 mm 6 m,Aço e ferragens,barra,112.0,125.79
+23,Telha metálica trapezoidal 3 m,Aço e ferragens,un,96.0,111.76
+24,Parafuso telha 5/16 c/ 100,Aço e ferragens,cx,39.0,44.2
+25,Tubo PVC soldável 25 mm 6 m,Hidráulica,barra,22.8,34.68
+26,Tubo PVC esgoto 100 mm 6 m,Hidráulica,barra,54.9,82.38
+27,Joelho PVC 25 mm 90°,Hidráulica,un,1.1,1.72
+28,Registro de gaveta 3/4,Hidráulica,un,39.5,60.88
+29,Caixa d'água polietileno 1000 L,Hidráulica,un,398.0,569.39
+30,Caixa sifonada 150 mm,Hidráulica,un,21.4,34.15
+31,Torneira de jardim 1/2,Hidráulica,un,18.7,27.99
+32,Adesivo PVC 175 g,Hidráulica,un,14.9,23.27
+33,Vaso sanitário com caixa acoplada,Hidráulica,un,389.0,606.28
+34,Chuveiro elétrico 5500 W,Hidráulica,un,79.0,115.26
+35,Tubo PPR 25 mm 3 m,Hidráulica,barra,31.2,48.91
+36,Fita veda-rosca 18 mm 50 m,Hidráulica,un,6.4,10.19
+37,"Cabo flexível 2,5 mm 100 m",Elétrica,rolo,228.0,377.25
+38,Cabo flexível 4 mm 100 m,Elétrica,rolo,362.0,577.46
+39,Cabo flexível 6 mm 100 m,Elétrica,rolo,541.0,896.98
+40,Disjuntor bipolar 32 A,Elétrica,un,41.0,60.8
+41,Disjuntor monopolar 20 A,Elétrica,un,14.5,22.33
+42,Quadro de distribuição 12 disjuntores,Elétrica,un,68.0,111.71
+43,Eletroduto corrugado 25 mm 50 m,Elétrica,rolo,49.0,73.15
+44,Tomada 2P+T 10 A,Elétrica,un,9.9,16.23
+45,Interruptor simples,Elétrica,un,8.4,13.79
+46,Lâmpada LED 12 W,Elétrica,un,7.2,11.19
+47,Refletor LED 100 W,Elétrica,un,79.0,122.38
+48,Caixa de luz 4x2,Elétrica,un,1.6,2.66
+49,Tinta acrílica fosca 18 L branca,Tintas,lata,268.0,392.04
+50,Tinta acrílica semibrilho 18 L,Tintas,lata,349.0,521.66
+51,Tinta látex PVA 18 L,Tintas,lata,159.0,237.65
+52,Massa corrida 25 kg,Tintas,balde,79.0,113.99
+53,Selador acrílico 18 L,Tintas,lata,139.0,209.02
+54,"Esmalte sintético 3,6 L",Tintas,galão,96.0,138.62
+55,Textura acrílica 25 kg,Tintas,balde,112.0,171.5
+56,Rolo de lã 23 cm,Tintas,un,24.5,34.84
+57,"Fundo preparador 3,6 L",Tintas,galão,61.0,87.84
+58,Thinner 5 L,Tintas,galão,72.0,103.41
+59,Lixa d'água 220,Tintas,un,2.1,3.14
+60,Fita crepe 48 mm 50 m,Tintas,un,12.3,18.23
+61,Porcelanato 60x60 acetinado,Pisos e revestimentos,m²,52.0,74.7
+62,Porcelanato 90x90 polido,Pisos e revestimentos,m²,98.0,140.97
+63,Piso cerâmico 45x45,Pisos e revestimentos,m²,24.5,35.09
+64,Revestimento 32x57 branco,Pisos e revestimentos,m²,31.0,43.4
+65,Piso vinílico click,Pisos e revestimentos,m²,69.0,95.59
+66,Rodapé poliestireno 10 cm,Pisos e revestimentos,barra,27.0,37.27
+67,Pastilha de vidro 30x30,Pisos e revestimentos,placa,19.5,28.07
+68,Soleira granito 15 cm,Pisos e revestimentos,m,38.0,52.52
+69,Espaçador nivelador c/ 100,Pisos e revestimentos,pct,21.0,30.65
+70,Porcelanato madeira 20x120,Pisos e revestimentos,m²,74.0,103.12
+71,Revestimento 3D 50x50,Pisos e revestimentos,m²,59.0,82.4
+72,Piso externo antiderrapante 50x50,Pisos e revestimentos,m²,36.0,48.44
+73,Furadeira de impacto 650 W,Ferramentas,un,189.0,325.06
+74,Esmerilhadeira 4 1/2 820 W,Ferramentas,un,199.0,343.03
+75,Serra mármore 1300 W,Ferramentas,un,289.0,519.18
+76,Carrinho de mão 60 L,Ferramentas,un,179.0,324.04
+77,Pá de bico,Ferramentas,un,39.0,66.75
+78,Colher de pedreiro 8,Ferramentas,un,19.0,30.38
+79,Nível de alumínio 60 cm,Ferramentas,un,34.0,57.4
+80,Trena 5 m,Ferramentas,un,17.5,29.97
+81,Betoneira 400 L,Ferramentas,un,2690.0,4398.46
+82,Martelo unha 27 mm,Ferramentas,un,29.0,48.16
+83,Escada alumínio 7 degraus,Ferramentas,un,259.0,462.32
+84,Kit brocas aço rápido 13 pç,Ferramentas,kit,45.0,81.37
+85,Tábua de pinus 30 cm 3 m,Madeira,un,28.0,36.04
+86,Caibro 5x6 3 m,Madeira,un,21.5,27.95
+87,Viga 6x12 3 m,Madeira,un,62.0,78.58
+88,Compensado resinado 18 mm,Madeira,chapa,119.0,150.89
+89,"Ripa 1,5x5 3 m",Madeira,un,6.2,7.92
+90,Pontalete eucalipto 3 m,Madeira,un,14.0,17.99
+91,Porta de madeira 80x210,Madeira,un,289.0,357.83
+92,Batente de madeira 14 cm,Madeira,jogo,119.0,152.74
+93,Janela de madeira 100x120,Madeira,un,449.0,553.85
+94,Telha cerâmica colonial,Madeira,milheiro,1290.0,1612.15
+95,Tábua de cedrinho 20 cm 3 m,Madeira,un,34.0,42.46
+96,Forro PVC 20 cm,Madeira,m²,17.5,21.83
